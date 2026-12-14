@@ -1,29 +1,21 @@
-# Trading Office app
+# Company Foundation Pack
 
-Both parts only send signals. Nothing here places a trade.
+This is the first software foundation for the multi-industry AI company planned inside the existing SIGNALS / Trading Office project.
 
-1. **The app** (`index.html`): the office. Open it on your phone and choose Install or Add to Home Screen.
-   It reads the scanner's latest results (`scanner/latest.json`), so it needs no key.
-2. **The background scanner** (`scanner/scan.mjs`): runs on GitHub Actions every hour, even when your
-   phone is off. It scans XAUUSD, US30, NAS100, GER30, BTCUSD and ETHUSD on 1H candles from Yahoo Finance
-   (gold GC=F, Dow YM=F, Nasdaq NQ=F, DAX ^GDAXI, BTC-USD, ETH-USD) and sends a push notification through
-   ntfy when a new signal appears.
+## Files
+- `company/CHARTER.md` — founding policy.
+- `company/registry.json` — initial agent and department registry.
+- `company/runtime.js` — browser-side company state engine with persistent agent, task, project and audit records.
 
-## Setup from a phone (about 15 minutes)
+## Important current limitation
+This is an operational state and governance foundation, not a conscious or independently reasoning AI model. It does not discover facts from the internet by itself, call an LLM, hire people, spend money, publish, or execute trades. Those capabilities must be connected later through explicitly permissioned research/model/tool adapters. The runtime never fabricates research findings.
 
-1. Install the **ntfy** app and subscribe to a long random topic, for example `office-k3x9q27fz`.
-2. Make a free GitHub account and a new **public** repository.
-3. Add every file in this folder. In GitHub choose Add file, Create new file, type the full path as the name
-   (for example `.github/workflows/scan.yml`) and paste the contents. Upload the two icon images as files.
-4. Settings, Secrets and variables, Actions: add `NTFY_TOPIC` (your topic).
-5. Actions tab, scan, Run workflow. You should get a "Scan test" notification listing all six markets.
-6. Settings, Pages: deploy from the main branch. Open the page link on your phone and install it.
+## Integration plan
+1. Add the `company/` folder and files to the SIGNALS repository without replacing existing scanner files.
+2. Load `company/runtime.js` from `index.html` after the page markup and before the closing `</body>`.
+3. Connect the existing office UI to `window.CompanyOS` events. Only show agent movement or work animations when corresponding runtime events occur.
+4. Replace the current random maintenance/crew simulation and random demo-signal fallback with real task events and the existing `scanner/latest.json` feed.
+5. Add authenticated research/model adapters and approval workflows before enabling broader autonomous discovery.
 
-## Know the limits
-
-- Yahoo Finance has no official API for this. It can change or block GitHub's servers at any time. If that
-  happens the scanner logs it and the app keeps showing the last good results.
-- Gold, Dow and Nasdaq come from futures, so prices differ a little from your broker's CFDs. Use the signal
-  as a heads-up and check your own chart before trading.
-- GitHub can delay scheduled runs by several minutes. For instant alerts on your own charts use
-  `SMC_Scanner.mq5` with `InpPush` on.
+## Browser storage
+The initial runtime uses localStorage on the device/browser. This is suitable for a first single-device prototype, not multi-device or secure company-wide storage. A server-side database and authentication are required before sensitive or multi-user use.
