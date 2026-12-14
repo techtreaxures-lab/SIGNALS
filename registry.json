@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "organisation": {
+    "name": "AI Company",
+    "founder_role": "Founder",
+    "chief_of_staff_role": "Chief of Staff"
+  },
+  "departments": [
+    {
+      "id": "trading",
+      "name": "Trading & Market Intelligence",
+      "status": "active"
+    },
+    {
+      "id": "business-intelligence",
+      "name": "Business Intelligence & Opportunity Research",
+      "status": "planned"
+    },
+    {
+      "id": "product-technology",
+      "name": "Product & Technology",
+      "status": "planned"
+    },
+    {
+      "id": "sales-growth",
+      "name": "Sales & Growth",
+      "status": "planned"
+    },
+    {
+      "id": "finance-operations",
+      "name": "Finance & Operations",
+      "status": "planned"
+    },
+    {
+      "id": "research",
+      "name": "Research & Discovery",
+      "status": "planned"
+    }
+  ],
+  "agents": [
+    {
+      "id": "chief-of-staff",
+      "name": "Chief of Staff",
+      "department": "headquarters",
+      "mission": "Coordinate the organisation, identify capability gaps, delegate approved internal work and report to the founder.",
+      "status": "active",
+      "autonomy": "bounded"
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "department": "trading",
+      "mission": "Coordinate market-analysis agents and consolidate evidence.",
+      "status": "planned",
+      "autonomy": "bounded"
+    },
+    {
+      "id": "hawk",
+      "name": "Hawk",
+      "department": "trading",
+      "mission": "Analyse liquidity sweeps and liquidity pools using supplied market data.",
+      "status": "planned",
+      "autonomy": "bounded"
+    },
+    {
+      "id": "orion",
+      "name": "Orion",
+      "department": "trading",
+      "mission": "Analyse market structure, BOS and CHoCH using supplied market data.",
+      "status": "planned",
+      "autonomy": "bounded"
+    },
+    {
+      "id": "vault",
+      "name": "Vault",
+      "department": "trading",
+      "mission": "Analyse fair value gaps, order blocks and imbalances using supplied market data.",
+      "status": "planned",
+      "autonomy": "bounded"
+    },
+    {
+      "id": "sniper",
+      "name": "Sniper",
+      "department": "trading",
+      "mission": "Evaluate entry conditions and confirmations; never place orders.",
+      "status": "planned",
+      "autonomy": "bounded"
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "department": "trading",
+      "mission": "Challenge risk, data quality and signal validity.",
+      "status": "planned",
+      "autonomy": "bounded"
+    }
+  ]
+}
