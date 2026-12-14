@@ -32,3 +32,4 @@ Measure problems solved, useful products, research quality, experiments, knowled
 
 ## First department
 Trading & Market Intelligence is the first operational department. The existing six-market scanner remains a separate signal-only service and must not be broken or silently converted into trade execution.
+
