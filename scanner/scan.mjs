@@ -4,7 +4,7 @@
 import {readFileSync,writeFileSync,existsSync} from "node:fs";
 const TOPIC=process.env.NTFY_TOPIC,BRIEF=process.env.BRIEF==="1";
 const YH={XAUUSD:"GC=F",US30:"YM=F",NAS100:"NQ=F",GER30:"^GDAXI",BTCUSD:"BTC-USD",ETHUSD:"ETH-USD"};
-const H1={sw:30,ex:60,tp:300,fr:2};
+const M15={sw:30,ex:60,tp:300,fr:2};
 const fm=v=>v>=1000?v.toFixed(0):v.toFixed(2);
 async function push(t,m){if(!TOPIC){console.log("NTFY_TOPIC missing:",t,m);return}
  const r=await fetch("https://ntfy.sh/"+TOPIC,{method:"POST",headers:{Title:t,Priority:"high",Tags:"chart_with_upwards_trend"},body:m});console.log("push",t,r.status)}
